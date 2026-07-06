@@ -1,0 +1,143 @@
+\chapter[حل تحلیلی با عامل انتگرال‌گیر]{حل تحلیلی با عامل انتگرال‌گیر}\label{chap:analytic}
+
+\section[قرار دادن معادله در قالب استاندارد]{قرار دادن معادله\\در قالب استاندارد}\label{sec:analytic-standard}
+
+برای حل معادله‌ی خطی مرتبه‌ی اول، ابتدا آن را به فرم
+\begin{equation}\label{eq:linear-standard}
+y'(x)+p(x)\,y(x)=q(x)
+\end{equation}
+می‌نویسیم. در این مرحله، هدف این است که رفتار معادله را تا حد امکان ساده کنیم. اگر بتوانیم جمله‌ی \(p(x)y(x)\) را با یک انتخاب مناسب به مشتق یک حاصل‌ضرب تبدیل کنیم، حل معادله از یک مسئله‌ی دشوار به یک انتگرال‌گیری استاندارد کاهش می‌یابد.
+
+در مسئله‌ی مقدار اولیه، وجود شرط اولیه باعث می‌شود که ثابت انتگرال نیز مشخص شود. به همین دلیل، از همان ابتدا باید بدانیم که دنبال «حل عمومی» هستیم یا «حل ویژه». این تفاوت در ظاهر کوچک است، اما از نظر محاسباتی و تحلیلی بسیار مهم است.
+
+عامل انتگرال‌گیر\footnote{اصطلاح \lr{Integrating factor} در فارسی «عامل انتگرال‌گیر» گفته می‌شود.} تابعی است که با ضرب معادله در آن، سمت چپ را به مشتق یک ضرب تبدیل می‌کند. این عامل به صورت
+\begin{equation}\label{eq:integrating-factor}
+\mu(x)=\exp\!\left(\int p(x)\,dx\right)
+\end{equation}
+تعریف می‌شود.
+
+\section{فرمول کلی حل}\label{sec:analytic-solution}
+
+اگر \cref{eq:linear-standard} را در \(\mu(x)\) ضرب کنیم، رابطه‌ی زیر به‌دست می‌آید:
+\begin{align}
+\mu(x)y'(x)+\mu(x)p(x)y(x)
+&=\mu(x)q(x), \label{eq:mul1}\\
+\frac{d}{dx}\!\big(\mu(x)y(x)\big)
+&=\mu(x)q(x). \label{eq:mul2}
+\end{align}
+اکنون با انتگرال‌گیری از دو طرف، فرمول کلی حل به شکل
+\begin{align}\label{eq:general-solution}
+\mu(x)y(x)
+&=\mu(x_0)y(x_0)+\int_{x_0}^{x}\mu(\xi)\,q(\xi)\,d\xi,\\
+y(x)
+&=\frac{\mu(x_0)y(x_0)}{\mu(x)}
++\frac{1}{\mu(x)}\int_{x_0}^{x}\mu(\xi)\,q(\xi)\,d\xi
+\end{align}
+به دست می‌آید.
+
+این فرمول، هسته‌ی اصلی حل تحلیلی است. اگر انتگرال پایانی به صورت بسته محاسبه شود، جواب دقیق در دست داریم. اگر نه، همین رابطه به یک نقطه‌ی شروع برای روش‌های عددی تبدیل می‌شود. به همین دلیل، تحلیل و عددی‌سازی دو دشمن نیستند؛ بلکه دو بخش مکمل یک مسئله‌اند.
+
+\section{یک مثال ساده و کامل}\label{sec:analytic-example}
+
+برای مسئله‌ی \cref{eq:sample-ivp} داریم \(p(x)=1\) و \(q(x)=x\). پس
+\begin{equation}
+\mu(x)=e^{x}
+\end{equation}
+و در نتیجه
+\begin{align}\label{eq:sample-solution}
+\frac{d}{dx}\!\big(e^{x}y(x)\big)&=x e^{x},\\
+e^{x}y(x)&=e^{x}(x-1)+C,\\
+y(x)&=x-1+Ce^{-x}.
+\end{align}
+با اعمال شرط اولیه، \(C=2\) به دست می‌آید. بنابراین جواب دقیق مسئله برابر است با
+\begin{equation}\label{eq:exact-sample}
+y(x)=x-1+2e^{-x}.
+\end{equation}
+در ادامه، همین مثال برای مقایسه‌ی حل دقیق و حل عددی به کار می‌رود.
+
+اگر بخواهیم این مثال را از دید محاسباتی هم ببینیم، باید توجه کنیم که هر جا شکل بسته‌ی انتگرال‌گیری به‌سادگی به دست نیاید، همین ساختار نمادین به یک الگوریتم عددی تبدیل می‌شود. این پیوند، از مهم‌ترین دلایل ارزش آموزشی معادله‌ی خطی مرتبه‌ی اول است.
+
+\section{شبه‌کد روش تحلیلی}\label{sec:analytic-pseudocode}
+
+در \cref{alg:integrating-factor} یک شبه‌کد برای اجرای گام‌های اصلی حل نوشته شده است. این شبه‌کد از نظر محاسباتی ساده است، اما در بسیاری از مسئله‌ها، انتگرال نهایی به‌صورت بسته به دست نمی‌آید و همین موضوع انگیزه‌ی ورود روش‌های عددی را فراهم می‌کند. 
+
+\begin{algorithm}[H]
+\caption{حل یک معادله‌ی خطی مرتبه‌ی اول با عامل انتگرال‌گیر}\label{alg:integrating-factor}
+\begin{algorithmic}[1]
+\Require \(p(x)\)، \(q(x)\)، \(x_0\)، \(y_0\)
+\Ensure تابع \(y(x)\)
+\State \(\mu(x)\gets \exp\!\left(\int p(x)\,dx\right)\)
+\State \(G(x)\gets \mu(x)\,q(x)\)
+\State \(H(x)\gets \int_{x_0}^{x}G(\xi)\,d\xi\)
+\State \(y(x)\gets \dfrac{\mu(x_0)y_0+H(x)}{\mu(x)}\)
+\State \Return \(y(x)\)
+\end{algorithmic}
+\end{algorithm}
+
+
+\section{مثال اجرای الگوریتم}\label{sec:analytic-exampleexec}
+
+برای نشان دادن اجرای الگوریتم \cref{alg:integrating-factor}، مسئله‌ی مقدار اولیه‌ی
+\begin{equation}\label{eq:algorithm-example}
+y'(x)+y(x)=x,\qquad y(0)=1
+\end{equation}
+را در نظر می‌گیریم. این مسئله از همان خانواده‌ای است که در فصل اول معرفی شد، اما این‌بار آن را قدم‌به‌قدم مطابق شبه‌کد حل می‌کنیم تا روشن شود هر سطر از الگوریتم چه نقشی در محاسبه دارد.
+
+در گام نخست، از رابطه‌ی \cref{eq:linear-standard} داریم \(p(x)=1\) و \(q(x)=x\). بنابراین عامل انتگرال‌گیر برابر است با
+\begin{equation}
+\mu(x)=\exp\!\left(\int 1\,dx\right)=e^x.
+\end{equation}
+سپس تابع کمکی \(G(x)\) را تشکیل می‌دهیم:
+\begin{equation}
+G(x)=\mu(x)\,q(x)=x e^x.
+\end{equation}
+حال باید انتگرال تجمعی را حساب کنیم:
+\begin{align}
+H(x)
+&=\int_0^x \xi e^\xi\,d\xi \\
+&=(x-1)e^x+1.
+\end{align}
+با قرار دادن این نتیجه در سطر پایانی شبه‌کد، به دست می‌آوریم:
+\begin{align}
+y(x)
+&=\frac{\mu(0)y(0)+H(x)}{\mu(x)} \\
+&=\frac{1+\big((x-1)e^x+1\big)}{e^x} \\
+&=x-1+2e^{-x}.
+\end{align}
+پس جواب نهایی دقیقاً با \cref{eq:exact-sample} یکسان است. این مثال نشان می‌دهد که الگوریتم \cref{alg:integrating-factor} نه فقط یک دستور انتزاعی، بلکه یک مسیر محاسباتی روشن و قابل‌اجرا برای رسیدن از فرم استاندارد معادله به پاسخ نهایی است. در مسائل پیچیده‌تر، همین مراحل بدون تغییر مفهومی باقی می‌مانند؛ تنها تفاوت این است که ممکن است انتگرال‌ها را دیگر نتوان با دست و به‌صورت بسته محاسبه کرد و در آن صورت، بخش عددیِ گزارش وارد عمل می‌شود.
+\section{فلوچارت الگوریتم}\label{sec:analytic-flowchart}
+
+در ادامه، همان الگوریتم \cref{alg:integrating-factor} به‌صورت فلوچارت نشان داده شده است تا مسیر محاسباتی آن به‌صورت دیداری نیز روشن باشد.
+
+\begin{figure}[H]
+\centering
+\begin{LTR}
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=7mm,
+    every node/.style={font=\small},
+    startstop/.style={ellipse, draw=black, thick, align=center, fill=blue!8, text width=8.7cm, minimum height=10mm},
+    process/.style={rectangle, draw=black, thick, align=center, fill=green!8, text width=9.8cm, minimum height=9mm},
+    arrow/.style={-{Latex[length=2.5mm]}, thick}
+]
+\node[startstop] (start) {ورودی: \(p(x)\)، \(q(x)\)، \(x_0\) و \(y_0\)};
+\node[process, below=of start] (mu) {محاسبه‌ی عامل انتگرال‌گیر \(\mu(x)=\exp\!\left(\int p(x)\,dx\right)\)};
+\node[process, below=of mu] (g) {تشکیل تابع کمکی \(G(x)=\mu(x)\,q(x)\)};
+\node[process, below=of g] (h) {محاسبه‌ی انتگرال تجمعی \(H(x)=\int_{x_0}^{x}G(\xi)\,d\xi\)};
+\node[process, below=of h] (y) {به‌دست آوردن جواب نهایی \(y(x)=\dfrac{\mu(x_0)y_0+H(x)}{\mu(x)}\)};
+\node[startstop, below=of y] (end) {خروجی: تابع \(y(x)\)};
+
+\draw[arrow] (start) -- (mu);
+\draw[arrow] (mu) -- (g);
+\draw[arrow] (g) -- (h);
+\draw[arrow] (h) -- (y);
+\draw[arrow] (y) -- (end);
+\end{tikzpicture}%
+}
+\end{LTR}
+\caption{فلوچارت اجرای الگوریتم حل یک معادله‌ی خطی مرتبه‌ی اول با عامل انتگرال‌گیر}
+\label{fig:analytic-flowchart}
+\end{figure}
+
+این فلوچارت، ترتیب دقیق عملیات را از دریافت داده‌های مسئله تا تولید جواب نهایی نشان می‌دهد و مکملِ شبه‌کد و مثال عددیِ همین فصل است.
+

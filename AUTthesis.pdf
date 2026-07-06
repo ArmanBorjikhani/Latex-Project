@@ -1,0 +1,64 @@
+%{\pagestyle{style2}
+%\tableofcontents}\newpage
+%
+\pagestyle{style6}
+\tableofcontents
+
+\cleardoublepage
+\chapter*{نقشه‌ی ارتباط فصول و بخش‌ها}
+\thispagestyle{style4}
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[
+    chapter/.style={rectangle, rounded corners, draw=black, thick, fill=blue!12, text width=2.45cm, align=center, minimum height=9mm, font=\scriptsize},
+    section/.style={rectangle, rounded corners, draw=black, thick, fill=white, text width=2.45cm, align=center, minimum height=15mm, font=\scriptsize},
+    arrow/.style={-{Latex[length=2mm]}, thick}
+]
+\node[chapter] (root) at (6.8,4.25) {\RL{نقشه‌ی\\پروژه}};
+
+\node[chapter] (c1) at (1.1,2.5) {\RL{\hyperref[chap:intro]{فصل ۱}\\معادلات دیفرانسیل}};
+\node[chapter] (c2) at (3.9,2.5) {\RL{\hyperref[chap:analytic]{فصل ۲}\\حل تحلیلی}};
+\node[chapter] (c3) at (6.7,2.5) {\RL{\hyperref[chap:num-basics]{فصل ۳}\\مبانی عددی}};
+\node[chapter] (c4) at (9.5,2.5) {\RL{\hyperref[chap:numerical]{فصل ۴}\\حل عددی}};
+\node[chapter] (c5) at (12.3,2.5) {\RL{\hyperref[chap:conclusion]{فصل ۵}\\جمع‌بندی}};
+
+\node[section] (c1s) at (1.1,0.55) {\RL{\hyperref[sec:intro-motivation]{مقدمه}\\\hyperref[sec:intro-sample]{نمونه‌ی پایه}\\\hyperref[sec:intro-grid]{گسسته‌سازی}}};
+\node[section] (c2s) at (3.9,0.55) {\RL{\hyperref[sec:analytic-standard]{قالب استاندارد}\\\hyperref[sec:analytic-solution]{حل کلی}\\\hyperref[sec:analytic-pseudocode]{شبه‌کد}}};
+\node[section] (c3s) at (6.7,0.55) {\RL{\hyperref[sec:num-need]{نیاز به عددی}\\\hyperref[sec:num-grid-error]{خطا}\\\hyperref[sec:num-piecewise]{رفتار خطا}}};
+\node[section] (c4s) at (9.5,0.55) {\RL{\hyperref[sec:euler]{اویلر}\\\hyperref[sec:improved-euler-rk]{رونگه‌کوتا}\\\hyperref[sec:comparison-table]{مقایسه}}};
+\node[section] (c5s) at (12.3,0.55) {\RL{\hyperref[sec:conclusion-summary]{جمع‌بندی}\\\hyperref[sec:conclusion-future]{پیشنهادها}\\\hyperref[sec:conclusion-final]{پایان}}};
+
+\draw[arrow] (root) -- (c1);
+\draw[arrow] (root) -- (c2);
+\draw[arrow] (root) -- (c3);
+\draw[arrow] (root) -- (c4);
+\draw[arrow] (root) -- (c5);
+
+\draw[arrow] (c1) -- (c1s);
+\draw[arrow] (c2) -- (c2s);
+\draw[arrow] (c3) -- (c3s);
+\draw[arrow] (c4) -- (c4s);
+\draw[arrow] (c5) -- (c5s);
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{center}
+{\bfseries نقشه‌ی ارتباط فصل‌ها و بخش‌های اصلی پروژه}
+\end{center}
+
+\cleardoublepage
+\addtocontents{lot}{\lotheading}% add heading to the first page in LoT
+\thispagestyle{style4}
+\listoftables
+\thispagestyle{style4}
+%============
+%\cleardoublepage
+%
+\cleardoublepage
+\addtocontents{lof}{\lofheading}
+\thispagestyle{style4}
+\listoffigures
+\cleardoublepage
+\setcounter{savepage}{\arabic{page}}
+\mainmatter
